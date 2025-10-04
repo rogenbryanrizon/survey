@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learning Hub Survey</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #f0f4f9;
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .survey-wrapper {
+      background: #fff;
+      max-width: 700px;
+      width: 100%;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    .survey-header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .survey-header h1 {
+      font-size: 1.8rem;
+      color: #004aad;
+    }
+
+    .survey-header p {
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+      color: #222;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      transition: border-color 0.2s ease-in;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #004aad;
+    }
+
+    .options-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .options-group label {
+      font-weight: normal;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .submit-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      background: #004aad;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .submit-btn:hover {
+      background: #00327a;
+    }
+  </style>
+</head>
+<body>
+  <div class="survey-wrapper">
+    <div class="survey-header">
+      <h1>Learning Hub Feedback Form</h1>
+      <p><em>Your feedback helps us make the platform better 🚀</em></p>
+    </div>
+
+    <form action="thankyou.html" method="POST">
+      <!-- Name -->
+      <div class="form-group">
+        <label for="fullname">Full Name</label>
+        <input type="text" id="fullname" name="fullname" placeholder="Type your name" required>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label for="user-email">Email Address</label>
+        <input type="email" id="user-email" name="userEmail" placeholder="Type your email">
+      </div>
+
+      <!-- Age -->
+      <div class="form-group">
+        <label for="user-age">Age</label>
+        <input type="number" id="user-age" name="userAge" placeholder="Enter age" min="10" max="99">
+      </div>
+
+      <!-- Role -->
+      <div class="form-group">
+        <label for="user-role">Current Role</label>
+        <select id="user-role" name="userRole" required>
+          <option value="" disabled selected>Select your role</option>
+          <option value="employee">Full-Time Job</option>
+          <option value="student">Student</option>
+          <option value="learner">Full-Time Learner</option>
+          <option value="preferNot">Prefer not to say</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+
+      <!-- Recommend -->
+      <div class="form-group">
+        <label>Would you recommend Learning Hub to others?</label>
+        <div class="options-group">
+          <label><input type="radio" name="recommend" value="yes" checked> Definitely</label>
+          <label><input type="radio" name="recommend" value="maybe"> Maybe</label>
+          <label><input type="radio" name="recommend" value="unsure"> Not Sure</label>
+        </div>
+      </div>
+
+      <!-- Favorite Feature -->
+      <div class="form-group">
+        <label for="fav-feature">Favorite Feature</label>
+        <select id="fav-feature" name="favFeature" required>
+          <option value="" disabled selected>Select one</option>
+          <option value="projects">Projects</option>
+          <option value="community">Community</option>
+          <option value="challenges">Challenges</option>
+          <option value="resources">Learning Resources</option>
+        </select>
+      </div>
+
+      <!-- Improvements -->
+      <div class="form-group">
+        <label>What would you like to see improved? <span style="font-size:0.85rem; color:#666">(Check all that apply)</span></label>
+        <div class="options-group">
+          <label><input type="checkbox" name="improve[]" value="frontend"> Front-end Content</label>
+          <label><input type="checkbox" name="improve[]" value="backend"> Back-end Content</label>
+          <label><input type="checkbox" name="improve[]" value="videos"> Video Tutorials</label>
+          <label><input type="checkbox" name="improve[]" value="community"> Community Events</label>
+          <label><input type="checkbox" name="improve[]" value="courses"> More Courses</label>
+        </div>
+      </div>
+
+      <!-- Comments -->
+      <div class="form-group">
+        <label for="user-comments">Additional Comments</label>
+        <textarea id="user-comments" name="comments" placeholder="Write your suggestions..."></textarea>
+      </div>
+
+      <!-- Submit -->
+      <button type="submit" class="submit-btn">Send Feedback</button>
+    </form>
+  </div>
+</body>
+</html>
